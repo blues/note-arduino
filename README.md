@@ -17,7 +17,7 @@ as a git subtree.
 
 1. Open the Arduino IDE and click **Tools > Manage Libraries...**.
 2. Search for "Blues" in the input box and click the "Install" button next
-   to the "Blues Notecard" result.
+   to the "Blues Wireless Notecard" result.
 
    ![](https://wireless.dev/images/guides/first-sensor/arduino/install-library.gif)
 
@@ -88,7 +88,7 @@ if (rsp != NULL) {
 ## Documentation
 
 The documentation for this library can be found
-[here](https://dev.blues.io/tools-and-sdks/arduino-library/).
+[here](https://dev.blues.io/tools-and-sdks/firmware-libraries/arduino-library/).
 
 ## Examples
 
@@ -106,7 +106,29 @@ with:
 
 Before running an example, you will need to set the Product Identifier, either
 in code or on your connected Notecard. Steps on how to do this can be found at
-[https://dev.blues.io/tools-and-sdks/samples/product-uid](https://dev.blues.io/tools-and-sdks/samples/product-uid).
+[Finding a ProductUID](https://dev.blues.io/notehub/notehub-walkthrough/#finding-a-productuid).
+
+## Using with AI coding agents
+
+[AGENTS.md](AGENTS.md) tells AI coding agents how to use this library: setup,
+the common requests, and mistakes to avoid. Agents don't read a dependency's
+instruction files on their own, so add this line to your project's `AGENTS.md`:
+
+    Before writing code that uses Notecard, follow @<path>/AGENTS.md
+
+With PlatformIO, `<path>` is `.pio/libdeps/<env>/Blues\ Wireless\ Notecard`
+(keep the backslashes before the spaces). With the Arduino IDE or arduino-cli,
+it's `~/Documents/Arduino/libraries/Blues_Wireless_Notecard` on macOS and
+Windows, or `~/Arduino/libraries/Blues_Wireless_Notecard` on Linux; that folder
+is outside your project, so Claude Code asks once before loading it.
+
+Claude Code loads the file when the session starts. Codex, Cursor and GitHub
+Copilot see the line as an instruction to read the file. If your project also
+has a `CLAUDE.md`, Claude Code reads it instead of `AGENTS.md`, so make sure it
+contains the line `@AGENTS.md`.
+
+For Notecard API docs and request validation, also connect the
+[Blues Expert MCP](https://dev.blues.io/tools-and-sdks/generative-ai-tools/blues-expert-mcp/).
 
 ## Contributing
 
